@@ -331,7 +331,3 @@ Useful API members:
 See the existing modules for complete examples.
 
 ---
-
-## License
-
-Add your chosen license here (for example MIT) and a `LICENSE` file to the repository.
