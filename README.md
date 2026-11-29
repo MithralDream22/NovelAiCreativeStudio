@@ -56,8 +56,6 @@ Everything runs locally in your browser. No servers, no accounts, no tracking.
 
 **Updating:** always update **Core** together with the modules. If a module needs a newer Core than you have, it shows an "update Core" message in its panel instead of breaking.
 
-**Replacing the older "Color Presets, Pen Tweaks, Paste Blocker, Auto-Zoom" script:** its wheel-to-zoom and paste blocker now live in Core, and Brushworks replaces the colour presets. Uninstall the old script. Your 8 saved preset colours still appear in Brushworks.
-
 ---
 
 ## Core — Framework, Cut & Paste, Stamps & Guides
