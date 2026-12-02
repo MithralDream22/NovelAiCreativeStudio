@@ -2,6 +2,8 @@
 
 A modular set of userscripts that turns the **NovelAI image canvas** (`novelai.net/image`) into a small paint and compositing studio. It adds a stylus-friendly paint engine, selections (including an outline-aware magic wand), a stamp library, an editable object layer, text and shapes, manga-style motion effects, and a tool for restoring parts of an earlier version of your image.
 
+The repository also includes a few **generation page enhancements**. They tidy up the prompt sidebar: one-click character creation from your Prompt Chunks, a better position for the resolution controls, and a compact two-column Vibe Transfer layout.
+
 Everything runs locally in your browser. No servers, no accounts, no tracking.
 
 > **Not affiliated with NovelAI / Anlatan.** These scripts modify the NovelAI web page in your own browser. A NovelAI site update can break them at any time — see [Troubleshooting](#troubleshooting).
@@ -18,6 +20,10 @@ Everything runs locally in your browser. No servers, no accounts, no tracking.
 - [Text & Shapes](#text--shapes)
 - [Recomposite](#recomposite--snapshot--mask-restore)
 - [Motion & Impact FX](#motion--impact-fx)
+- [Generation page enhancements](#generation-page-enhancements)
+  - [Character Chunks](#character-chunks)
+  - [Relocate Resolution Controls](#relocate-resolution-controls)
+  - [Vibe Transfer two-column grid](#vibe-transfer-two-column-grid)
 - [Where your data is stored](#where-your-data-is-stored)
 - [Troubleshooting](#troubleshooting)
 - [For developers: writing your own module](#for-developers-writing-your-own-module)
@@ -25,6 +31,8 @@ Everything runs locally in your browser. No servers, no accounts, no tracking.
 ---
 
 ## Scripts at a glance
+
+### Canvas tools (Creative Studio)
 
 | Script | Version | What it does | Needs |
 |---|---|---|---|
@@ -35,14 +43,24 @@ Everything runs locally in your browser. No servers, no accounts, no tracking.
 | **Recomposite** | 2.1 | Snapshot the canvas, keep working, then paint a mask to bring parts of the snapshot back | Core 5.2+ |
 | **Motion & Impact FX** | 2.1 | Motion lines, smears, impact spikes, shockwaves and tremble marks | Core 5.2+ |
 
-**Core is required.** Every other script is optional — install only the ones you want.
+**Core is required** for the canvas tools. Every other canvas script is optional — install only the ones you want.
+
+### Generation page scripts
+
+| Script | Version | What it does | Needs |
+|---|---|---|---|
+| **Character Chunks** | 1.1 | Floating list of your Prompt Chunks: add a chunk as a new character in one click, insert it at the cursor, or drag it into any prompt field | Works alone; integrates with Core if installed |
+| **Relocate Resolution Controls** | 1.1 | Moves the resolution panel directly below the main prompt | — |
+| **Vibe Transfer two-column grid** | 1.2.1 | Shows Vibe Transfer cards in two columns and replaces the Information / Strength sliders with compact ± buttons | — |
+
+These work on the normal generation page and are independent of each other. Mix and match as you like.
 
 ---
 
 ## Installation
 
 1. Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
-2. Install **Core** first, then any modules you want. Open each `.user.js` file in this repository and click **Raw** — your userscript manager will offer to install it.
+2. For the canvas tools, install **Core** first, then any modules you want. The generation page enhancements can be installed on their own. Open each `.user.js` file in this repository and click **Raw** — your userscript manager will offer to install it.
 3. Open [novelai.net/image](https://novelai.net/image) and open an image in the canvas editor. A **🛠️ Suite** button appears at the top left and the **🎨 Brushworks** dock at the top right (if installed).
 
 | File | Script |
@@ -53,8 +71,18 @@ Everything runs locally in your browser. No servers, no accounts, no tracking.
 | `NovelAI_Creative_Studio-Text_Shapes-1.1.user.js` | Text & Shapes |
 | `NovelAI_Creative_Studio-Recomposite-2.1.user.js` | Recomposite |
 | `NovelAI_Creative_Studio-Motion_Impact_FX-2.1.user.js` | Motion & Impact FX |
+| `NovelAI_Creative_Studio-_Character_Chunks-1.1.user.js` | Character Chunks |
+| `NovelAI_-_Relocate_Resolution_Controls-1.1.user.js` | Relocate Resolution Controls |
+| `NovelAI___Vibe_Transfer_two-column_grid-1.2.1.user.js` | Vibe Transfer two-column grid |
 
 **Updating:** always update **Core** together with the modules. If a module needs a newer Core than you have, it shows an "update Core" message in its panel instead of breaking.
+
+**Replacing the older "Color Presets, Pen Tweaks, Paste Blocker, Auto-Zoom & UI Relocations" script:**
+- Its wheel-to-zoom and paste blocker now live in Core.
+- Brushworks replaces the colour presets, and your 8 saved preset colours still appear there.
+- **Relocate Resolution Controls** replaces its resolution move. It now places the resolution panel below the main prompt instead of above *Character Prompts*.
+
+Uninstall the old script so the two don't fight over the resolution panel.
 
 ---
 
@@ -266,6 +294,68 @@ Settings for every mode are remembered between sessions.
 
 ---
 
+## Generation page enhancements
+
+These scripts improve NovelAI's normal generation sidebar rather than the canvas. Each one stands on its own.
+
+### Character Chunks
+
+A floating **👥 Chunks** panel that lists your NovelAI **Prompt Chunks** and turns them into characters with one click. It's handy if you keep one chunk per character.
+
+**First-time setup**
+- Open NovelAI's own **Prompt Chunks** menu once. The panel copies your chunks from it and keeps the copy, so the list works while NovelAI's menu is closed.
+- It re-syncs automatically whenever that menu is open. Open it again after editing your chunks.
+
+**What each row does**
+
+| Action | Result |
+|---|---|
+| **👤+** | Adds the chunk as a **new character**: creates a character of type *Other*, sets the character's name to the chunk name and fills in the prompt. |
+| **⤵** | Inserts the chunk text at the cursor in the last prompt field you clicked. |
+| **Drag a row** | Drop it into any prompt field to insert the text there. |
+
+**The first 👤+** may ask you to click NovelAI's **＋** button (the one that opens *Female / Male / Other*) once. That button has no label, so the script learns it from your click and remembers it. It re-learns automatically if NovelAI's layout changes.
+
+**Finding chunks**
+- **Search** by name or prompt text.
+- Filter by **category** with the chips, which use your NovelAI chunk categories and colours.
+- Hover a row to see its full prompt.
+
+**The panel**
+- Drag it by its `⋮⋮` grip and collapse it with the **👥 Chunks** button. Its position and open state are remembered.
+- It hides itself while the canvas editor is open, to make room for the Creative Studio tools.
+- NovelAI's own chunk menu keeps working exactly as before.
+
+**Works without Core:** if Creative Studio Core isn't installed, it starts on its own after a few seconds. With Core installed, wheel-to-zoom leaves the panel alone and clicking its buttons won't steal focus from your prompt field.
+
+### Relocate Resolution Controls
+
+Moves NovelAI's **resolution panel** (image size and aspect ratio) to sit **directly below the main prompt**, so the controls you change most often are next to each other. It keeps the panel there as NovelAI re-renders the sidebar. Nothing to configure.
+
+### Vibe Transfer two-column grid
+
+A more compact **Vibe Transfer** section, so several vibes fit on screen at once:
+
+- **Two columns** of vibe cards instead of one long list. In each card the name sits on top, then the thumbnail, then the controls.
+- The **Information Extracted** and **Reference Strength** sliders become compact **Info** / **Str** rows with **− / +** buttons:
+  - ±0.05 per click, ±0.01 with **Shift+click**.
+  - Each value stays within NovelAI's allowed range.
+  - You can still type an exact value into the number box.
+- **Card buttons:**
+  - The delete button is small on the left.
+  - The on/off toggle is larger on the right, and turns **yellow** while the vibe is active.
+  - The per-vibe **download** button is hidden.
+- It only adds styling and the ± buttons, never moving or rebuilding NovelAI's own elements, so deleting, toggling and renaming vibes keep working normally.
+
+**Customising:** the `CONFIG` block at the top of the script lets you change:
+- the number of columns and the spacing between cards
+- thumbnail height and whether cards are stacked
+- the active-toggle colour
+- whether the download button is hidden
+- the ± step sizes
+
+---
+
 ## Where your data is stored
 
 Everything stays **in your own browser**, tied to `novelai.net`. Nothing is uploaded, and **sharing the scripts does not share your data**. Clearing site data for novelai.net deletes it.
@@ -277,9 +367,12 @@ Everything stays **in your own browser**, tied to `novelai.net`. Nothing is uplo
 | Brushworks brushes, colours, dock | localStorage `nai_brushworks_state_v2`, `nai_brushworks_dock_pos_v2` | Yes |
 | Tool settings (wand, text, shapes, FX, recomposite brush) | localStorage `nai_studio_*` keys | Yes |
 | Suite menu position / open state | localStorage `nai_studio_suite_pos_v1`, `nai_studio_suite_open_v1` | Yes |
+| Character Chunks: copy of your chunks, panel position, learned ＋ button | localStorage `nai_cs_chunks_cache_v1`, `nai_cs_chunks_ui_v1`, `nai_cs_chunks_charbtn_v1` | Yes |
 | Layer objects | Memory | **No** — commit before reloading |
 | Recomposite snapshot | Memory | **No** — use 💾 *Download* to keep it |
 | Brushworks undo history | Memory | No |
+
+Relocate Resolution Controls and the Vibe Transfer grid store nothing.
 
 ---
 
@@ -290,7 +383,10 @@ Everything stays **in your own browser**, tied to `novelai.net`. Nothing is uplo
 - **The mouse doesn't paint.** Brushworks is in *Pen only* mode. Switch the dock's **Draw with** setting to *Pen + mouse*.
 - **I need NovelAI's own brush (e.g. the inpaint mask).** Click **🎭 NovelAI** in the Brushworks dock, then **🎨 Resume Brushworks** when done.
 - **Keyboard shortcuts stopped working.** Click on the canvas (or press Esc) to take focus out of a text field.
-- **Something broke after a NovelAI update.** These scripts rely on NovelAI's internal canvas (Konva). Please open an issue with your browser, script versions and any errors from the browser console (F12).
+- **Character Chunks shows no chunks.** Open NovelAI's **Prompt Chunks** menu once so the list can sync.
+- **👤+ doesn't add a character.** Follow the one-time setup message and click NovelAI's ＋ button (the one that opens *Female / Male / Other*). If NovelAI has hit its character limit, the panel says so.
+- **The Vibe Transfer grid or resolution move stopped working.** NovelAI probably renamed a label or section. The scripts log the reason to the browser console (F12), prefixed `[VT Grid]` or `[NAI Character Chunks]`. The label texts they look for can be adjusted at the top of each script.
+- **Something broke after a NovelAI update.** The canvas tools rely on NovelAI's internal canvas (Konva), and the generation page enhancements rely on NovelAI's sidebar labels and layout. Please open an issue with your browser, script versions and any errors from the browser console (F12).
 
 ---
 
@@ -329,5 +425,3 @@ Useful API members:
 - **Hand-off and stamps:** `registerObjectSink({...})` receives cut/copied objects, as Layers does. `addStampFromCanvas(canvas)` saves a stamp.
 
 See the existing modules for complete examples.
-
----
